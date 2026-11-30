@@ -8,7 +8,7 @@
 
 ## Checklist
 
-- [ ] `pytest` passes and `ruff check src tests cli.py gui.py` is clean
+- [ ] `uv run pytest` passes and `uv run ruff check src tests cli.py gui.py` is clean
 - [ ] New settings are in all three places: `pipeline.Settings`, the command line, and the GUI (with help text in `help_text.py`)
 - [ ] The README is updated if behaviour or options changed
 - [ ] Braille changes were checked by a braille reader, or are marked as needing a check

@@ -6,4 +6,9 @@ AstroTouch: turn astronomical images into 3D-printable tactile models.
     settings = pipeline.apply_template(pipeline.Settings(), plaque="standard", recipe="radio")
     builder.mesh(settings, builder.height_map(settings)).save("model.stl")
 """
-__version__ = "0.2.0"
+from importlib.metadata import PackageNotFoundError, version
+
+try:
+    __version__ = version("astrotouch")   # single source: pyproject.toml (`uv version`)
+except PackageNotFoundError:              # running from a clone without installing
+    __version__ = "unknown"

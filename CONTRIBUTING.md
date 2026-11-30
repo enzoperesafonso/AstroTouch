@@ -18,14 +18,14 @@ Thank you for helping make astronomy something everyone can feel. You don't need
 ```bash
 git clone https://github.com/enzoperesafonso/AstroTouch.git
 cd AstroTouch
-python -m venv .venv && source .venv/bin/activate    # Windows: .venv\Scripts\activate
-pip install -e ".[gui,dev]"
-pytest                                               # the tests
-ruff check src tests cli.py gui.py                   # the linter
-astrotouch-gui                                       # the desktop app (or: python gui.py)
+uv sync                                   # .venv from uv.lock, with the GUI and dev tools
+uv run pytest                             # the tests
+uv run ruff check src tests cli.py gui.py # the linter
+uv run astrotouch-gui                     # the desktop app (or: uv run python gui.py)
 ```
 
-Python 3.10 or later. The tests use small synthetic images, so no data downloads are needed; the GUI test is
+This needs [uv](https://docs.astral.sh/uv/); the project supports Python 3.10 or later (`.python-version` pins
+3.12 for development). After changing dependencies in `pyproject.toml`, run `uv lock` and commit `uv.lock`. The tests use small synthetic images, so no data downloads are needed; the GUI test is
 skipped when the GUI extras aren't installed. Continuous integration runs the tests and the linter on Linux,
 macOS and Windows for every pull request.
 

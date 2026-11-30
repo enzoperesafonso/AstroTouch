@@ -63,15 +63,18 @@
 
 ## Installation
 
-You need Python 3.10 or later, and a 3D printer (or a slicer such as PrusaSlicer or Cura to look at the models).
+You need [uv](https://docs.astral.sh/uv/) (it installs the right Python version for you), and a 3D printer (or a slicer such as PrusaSlicer or Cura to look at the models).
 
 ```bash
 git clone https://github.com/enzoperesafonso/AstroTouch.git
 cd AstroTouch
-pip install -e ".[gui]"          # or: pip install -r requirements.txt
+uv sync                          # creates .venv from uv.lock, GUI included
+uv run astrotouch-gui            # the desktop app
+uv run astrotouch --help         # the command line
+uv run pytest                    # the tests (optional)
 ```
 
-This installs two commands, `astrotouch-gui` and `astrotouch`. Without installing, `python gui.py` and `astrotouch` do the same from the cloned folder. To run the tests: `pip install -e ".[gui,dev]"`, then `pytest`.
+Prefer pip? `pip install -e ".[gui]"` (Python 3.10 or later) installs the same two commands, `astrotouch-gui` and `astrotouch`.
 
 ---
 
